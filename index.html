@@ -2,12 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Router-Dom</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A small React Router site: nested layouts, lazy routes, URL state and a GitHub profile viewer."
+    />
+    <title>Router Project</title>
+    <script>
+      // Runs before first paint so a saved or system theme never flashes the wrong colours.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('router-theme');
+        } catch (e) {
+          /* storage blocked: use the system setting */
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>This site needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,3 +1,80 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f6f5f3;
+  --foreground: #2b2c2e;
+  --muted: #5b5e63;
+  --border: #dedbd6;
+  --control: #85827e;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-text: #b93c0a;
+  --on-accent: #ffffff;
+  --danger: #b91c1c;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #1b1c1e;
+  --surface: #26282b;
+  --foreground: #f1efec;
+  --muted: #b7b5b2;
+  --border: #3d4045;
+  --control: #84868c;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-text: #fb923c;
+  --on-accent: #ffffff;
+  --danger: #fca5a5;
+}
+
+@theme inline {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  /* Focused by script after a navigation, for screen readers; it is not a control. */
+  h1:focus,
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
